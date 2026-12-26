@@ -1,0 +1,4 @@
+interface:
+  display_name: "映画のような3Dゲーム制作"
+  short_description: "世界観と遊び方から、光と質感にこだわった3Dブラウザゲームを制作"
+  default_prompt: "$cinematic-3d-game を使って、霧に包まれた雪山で消えた灯台の光を取り戻すゲームを作って。"

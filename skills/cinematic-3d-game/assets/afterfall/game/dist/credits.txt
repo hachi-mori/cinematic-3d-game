@@ -1,0 +1,20 @@
+AFTERFALL  |  夜の落都
+
+オリジナルの一人称3D探索ゲーム
+劇場、橋、建物、道路、街具、車両はコードで構成しています。怪物と結晶は独自の形状とシェーダーを使っています。環境音、足音、落下音は Web Audio で合成しています。
+ポスター、広告、ショーウィンドウ、空、装飾、結晶の素材は OpenAI の画像生成を用いてこの作品向けに制作しました。読み込み中の背景はゲームの実際の描画です。
+
+Rendering
+Three.js r180 and RoundedBoxGeometry
+Copyright © Three.js authors. MIT license in vendor/three-license.txt
+https://threejs.org/
+
+Material scans
+Poly Haven — CC0 1.0  https://polyhaven.com/license
+Asphalt 02            https://polyhaven.com/a/asphalt_02
+Concrete Floor 02     https://polyhaven.com/a/concrete_floor_02
+Concrete Wall 007     https://polyhaven.com/a/concrete_wall_007
+Red Brick             https://polyhaven.com/a/red_brick
+
+技術面で参照した記事
+https://developers.openai.com/ja-JP/blog/building-afterlight-with-astra

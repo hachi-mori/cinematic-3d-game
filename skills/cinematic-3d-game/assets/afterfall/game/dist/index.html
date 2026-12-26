@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#03090e">
+<meta name="description" content="雨に濡れた夜の摩天楼を歩く、一人称3D探索ゲーム。空から落ちる光の結晶をかわし、背後から迫る巨大な怪物を振り切ろう。">
+<meta property="og:title" content="AFTERFALL | 夜の落都">
+<meta property="og:description" content="ネオンと雨に濡れた摩天楼。落ちてくる結晶をかわし、巨大な怪物から逃げ延びる一人称3D探索ゲーム。">
+<meta property="og:image" content="./assets/cover.webp">
+<meta property="og:type" content="website">
+<title>AFTERFALL | 夜の落都</title>
+<link rel="icon" href="./icon.svg">
+<link rel="preload" as="image" href="./assets/cover.webp">
+<link rel="stylesheet" href="./style.css">
+<link rel="modulepreload" href="./src/renderer.js">
+<link rel="modulepreload" href="./src/mesh.js">
+<link rel="modulepreload" href="./vendor/three.module.js">
+<link rel="modulepreload" href="./vendor/three.core.min.js">
+</head>
+<body data-state="loading">
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15.7 8.7a5 5 0 0 1 0 6.6M18.4 5.4a9 9 0 0 1 0 13.2"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="settingsIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="m13.4 2 1 2.4 2 .9L19 4.2 20.8 6l-.9 2.6.8 2 2.1.9v2.2l-2.4.9-.8 1.9.9 2.4-1.9 1.8-2.3-1-2.1.9-.9 2h-2.6l-.9-2.3-2-.9-2.4 1L3.5 19l.9-2.5-.9-2-2.2-.9v-2.7l2.2-.8.9-2L3.3 5.8l2-1.8 2.5 1.1 2.1-.9.9-2.2z" transform="translate(1.1 1) scale(.91)"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="small" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect width="13" height="20" x="5.5" y="2" rx="6.5"/><path d="M12 6v4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M2 12q10-14 20 0-10 14-20 0z"/><circle cx="12" cy="12" r="3.1"/></symbol>
+<symbol id="run" viewBox="0 0 24 24"><circle cx="15.7" cy="4.1" r="1.83"/><path d="m5 10 4.2-3H13l3 5h5M13 8l-3.3 6.2 5.9 2.8.4 5m-5-11-3.6 7H2.5"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+</defs></svg>
+<canvas id="scene" tabindex="-1" aria-label="雨上がりの大都市を歩く一人称3Dゲーム"></canvas>
+<div id="shade"></div>
+<div id="load" class="center">
+  <img src="./afterfall.svg" width="360" height="42" alt="AFTERFALL">
+  <div class="thin"><i id="bar"></i></div>
+  <div id="loadingText" role="status">夜の街を読み込み中</div>
+</div>
+<nav id="tools" aria-label="ゲーム設定">
+  <button id="audioBtn" class="round" aria-label="音を消す" title="音を消す"><svg><use href="#audio"/></svg></button>
+  <button id="configBtn" class="round" aria-label="設定" title="設定"><svg><use href="#settingsIcon"/></svg></button>
+  <button id="fullBtn" class="round" aria-label="全画面" title="全画面"><svg><use href="#full"/></svg></button>
+</nav>
+<main id="start" class="center">
+  <h1><img src="./afterfall.svg" width="480" height="55" alt="AFTERFALL"></h1>
+  <button id="play" class="primary"><span class="triangle"></span>探索を始める</button>
+  <div class="guide desktop">
+    <span><kbd>W A S D</kbd>移動</span><span><kbd>Shift</kbd>走る</span><span><svg><use href="#mouse"/></svg>視点</span><span><kbd>Space</kbd>振り返る</span><span><kbd>Esc</kbd>一時停止</span>
+  </div>
+  <div class="guide mobile">左手で移動、右手で視点を操作</div>
+</main>
+<div id="live">
+  <i id="dot"></i>
+  <div id="hint"></div>
+  <div id="warning" role="status"></div>
+  <button class="round" id="pauseBtn" title="一時停止" aria-label="一時停止"><svg><use href="#pause"/></svg></button>
+  <div class="mobile" id="joystick"><i></i></div>
+  <button class="round mobile" id="sprint" aria-label="走る"><svg><use href="#run"/></svg></button>
+  <button class="round mobile" id="lookback" aria-label="振り返る"><svg><use href="#back"/></svg></button>
+</div>
+<div id="dialog">
+  <section id="settings" role="dialog" aria-labelledby="settingsTitle">
+    <header><h2 id="settingsTitle">設定</h2><button class="round" id="closeBtn" aria-label="閉じる"><svg><use href="#close"/></svg></button></header>
+    <div class="line"><span>画質</span><output id="res"></output></div>
+    <div id="tiers" role="group" aria-label="画質設定"></div>
+    <label class="line" for="volume">音量<input id="volume" type="range" min="0" max="100" value="65"><output id="volVal">65</output></label>
+    <label class="line" for="sens">視点の感度<input id="sens" type="range" min="20" max="210" value="100"><output id="sensVal">100</output></label>
+    <label class="line" for="motion">画面の揺れ<input id="motion" type="range" min="0" max="100" value="80"><output id="motionVal">80</output></label>
+    <label class="line" for="stats">FPS表示<input type="checkbox" id="stats" class="switch"></label>
+    <div id="help" class="desktop">WASD で移動、Shift で走ります。Space を押している間は後方を確認できます。P で時間を止めて見回せます。</div>
+    <button class="secondary" id="save">完了</button>
+  </section>
+  <section class="center" id="pausePanel" role="dialog" aria-label="一時停止">
+    <img class="mini" src="./afterfall.svg" width="249" height="28" alt="AFTERFALL">
+    <h2>一時停止</h2>
+    <button id="resume" class="primary"><span class="triangle"></span>探索を続ける</button>
+    <button class="secondary" id="cameraBtn"><svg><use href="#camera"/></svg>撮影モード</button>
+    <button class="secondary" id="personalize">設定</button>
+    <button class="quiet" id="home">タイトルに戻る</button>
+  </section>
+  <section class="center" id="result" role="dialog" aria-label="探索終了">
+    <img class="mini" src="./afterfall.svg" width="249" height="28" alt="AFTERFALL">
+    <h2 id="reason"></h2>
+    <div id="record"></div>
+    <button class="primary" id="again"><span class="triangle"></span>もう一度歩く</button>
+    <button class="quiet" id="leave">タイトルに戻る</button>
+  </section>
+</div>
+<div id="photo"><button id="capture" class="round" aria-label="画像を保存" title="画像を保存"><svg><use href="#camera"/></svg></button><button id="endPhoto" class="round" aria-label="一時停止に戻る" title="一時停止に戻る"><svg><use href="#close"/></svg></button><span class="desktop">ドラッグで見回す　ホイールでズーム　H で表示切替　P で再開</span></div>
+<output id="fps" hidden></output>
+<div class="center" id="error" role="alert" hidden><h2>街を読み込めませんでした</h2><p id="errMsg"></p><button id="refresh" class="secondary">再読み込み</button></div>
+<noscript>プレイするには JavaScript が必要です。</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
