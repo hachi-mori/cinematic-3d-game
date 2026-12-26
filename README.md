@@ -38,3 +38,11 @@ npx skills add hachi-mori/cinematic-3d-game --skill cinematic-3d-game -a codex -
 - [AFTERFALL のソース・素材](skills/cinematic-3d-game/assets/afterfall/)と[起動方法](skills/cinematic-3d-game/references/afterfall.md)。撮影や再ベイク用の補助ツールには別途依存関係があり、一部は Windows と Chrome を想定しています。
 
 Three.js の [MIT ライセンス](skills/cinematic-3d-game/assets/afterfall/game/dist/vendor/three-license.txt) と Poly Haven の CC0 素材を含みます。[素材と技術のクレジット](skills/cinematic-3d-game/assets/afterfall/game/dist/credits.txt)をご覧ください。
+
+## ライセンス
+
+**素材もゲームも、改変・再配布・販売できます。** このリポジトリで hachi-mori が権利を持つコード、文章、画像、テクスチャ、デザイン、作例「AFTERFALL」一式を含むすべての制作物に [MIT License](LICENSE) を適用します。素材単体での利用や販売も可能です。個別の許可や利用料は不要です。
+
+対象物の全部または重要な部分を配布・販売する場合は、著作権表示と許諾文を残してください。配布物に [LICENSE](LICENSE) を同梱すれば対応できます。制作キットと AFTERFALL の配布用フォルダには `LICENSE.txt` を収録しています。ゲーム画面での作者名の表示やソースコードの公開は不要です。
+
+第三者の素材にはそれぞれの条件が適用されます。Three.js を含めて配布するときは [Three.js の MIT ライセンス](skills/cinematic-3d-game/assets/afterfall/game/dist/vendor/three-license.txt)も残してください。Poly Haven のスキャン素材は [CC0](https://polyhaven.com/license) です。
